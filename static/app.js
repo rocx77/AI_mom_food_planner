@@ -201,11 +201,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
-                throw new Error(errData.detail || `Server error: ${response.status}`);
+                const msg = typeof errData.detail === 'string' ? errData.detail : JSON.stringify(errData.detail);
+                throw new Error(msg || `Server error: ${response.status}`);
             }
 
             const data = await response.json();
-            markdownContent.innerHTML = marked.parse(data.markdown);
+            
+            // Fail-safe for marked library
+            if (typeof marked !== 'undefined') {
+                markdownContent.innerHTML = marked.parse(data.markdown);
+            } else {
+                // Fallback: simple newline to <br> if CDN failed
+                markdownContent.innerHTML = `<pre style="white-space: pre-wrap; font-family: inherit;">${data.markdown}</pre>`;
+            }
 
             loading.classList.add('hidden');
             resultArea.classList.remove('hidden');
@@ -213,8 +221,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Generation error:', error);
-            alert(`Failed to generate recipes: ${error.message}`);
             loading.classList.add('hidden');
+            
+            // Show error in the result area instead of a raw JSON alert
+            markdownContent.innerHTML = `
+                <div class="error-box" style="color: var(--danger); padding: 1rem; border: 1px solid var(--danger); border-radius: var(--radius-md); background: var(--danger-dim);">
+                    <strong>⚠️ Generation Failed</strong><br>
+                    ${error.message}
+                </div>
+            `;
+            resultArea.classList.remove('hidden');
         } finally {
             generateBtn.disabled = false;
         }
