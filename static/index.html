@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Pantry | AI Health Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- View 1: Onboarding Profile -->
+        <div id="onboarding-view" class="view active">
+            <header>
+                <h1>Welcome to Prescription Pantry</h1>
+                <p>Let's tailor your AI chef to your exact health needs.</p>
+            </header>
+            
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="diet">Dietary Preference</label>
+                    <input type="text" id="diet" name="diet" placeholder="e.g., Vegetarian, Keto, None" aria-label="Dietary Preference">
+                </div>
+                
+                <div class="form-group">
+                    <label for="allergies">Allergies & Restrictions</label>
+                    <input type="text" id="allergies" name="allergies" placeholder="e.g., Peanuts, Dairy, Gluten-free" aria-label="Allergies">
+                </div>
+                
+                <div class="form-group">
+                    <label for="goals">Long-term Health Goals</label>
+                    <input type="text" id="goals" name="goals" placeholder="e.g., Lower cholesterol, Muscle gain" aria-label="Long-term Health Goals">
+                </div>
+                
+                <button type="submit" class="btn primary-btn">Save Profile & Continue</button>
+            </form>
+        </div>
+
+        <!-- View 2: Main Generation Dashboard -->
+        <div id="dashboard-view" class="view hidden">
+            <header>
+                <h1>Prescription Pantry</h1>
+                <p>Upload your ingredients. Let's make something healthy.</p>
+                <button id="edit-profile-btn" class="btn text-btn">Edit Profile</button>
+            </header>
+            
+            <form id="generate-form">
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="images" name="images" accept="image/*" multiple required aria-label="Upload Images of Ingredients">
+                    <div class="upload-prompt">
+                        <span class="icon">📸</span>
+                        <p>Drag & Drop or Click to Upload Ingredient Photos</p>
+                    </div>
+                </div>
+                <div id="file-list" class="file-list"></div>
+                
+                <div class="form-group">
+                    <label for="health_goal">Immediate Health Goal for this Meal</label>
+                    <select id="health_goal" name="health_goal" required aria-label="Immediate Health Goal">
+                        <option value="" disabled selected>Select a goal...</option>
+                        <option value="Anti-Inflammatory">Anti-Inflammatory</option>
+                        <option value="Heart Healthy">Heart Healthy</option>
+                        <option value="Diabetic-Friendly (Low GI)">Diabetic-Friendly (Low GI)</option>
+                        <option value="High Protein / Recovery">High Protein / Recovery</option>
+                        <option value="Gut Repair / Easy Digest">Gut Repair / Easy Digest</option>
+                        <option value="Energy Boost">Energy Boost</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn primary-btn w-full" id="generate-btn">Generate AI Recipes</button>
+            </form>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing ingredients & synthesizing recipes...</p>
+            </div>
+
+            <div id="result-area" class="hidden">
+                <h2>Your Tailored Recipes</h2>
+                <div id="markdown-content" class="markdown-body"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
