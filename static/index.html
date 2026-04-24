@@ -3,86 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prescription Pantry | AI Health Planner</title>
+    <title>Prescription Pantry — AI-Powered Health Recipes</title>
+    <meta name="description" content="Upload a photo of your ingredients, set your health goals, and get personalized, clinically-aligned recipes powered by Google Gemini AI.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
-    <div class="app-container">
-        <!-- View 1: Onboarding Profile -->
-        <div id="onboarding-view" class="view active">
-            <header>
-                <h1>Welcome to Prescription Pantry</h1>
-                <p>Let's tailor your AI chef to your exact health needs.</p>
-            </header>
-            
-            <form id="profile-form">
-                <div class="form-group">
-                    <label for="diet">Dietary Preference</label>
-                    <input type="text" id="diet" name="diet" placeholder="e.g., Vegetarian, Keto, None" aria-label="Dietary Preference">
-                </div>
-                
-                <div class="form-group">
-                    <label for="allergies">Allergies & Restrictions</label>
-                    <input type="text" id="allergies" name="allergies" placeholder="e.g., Peanuts, Dairy, Gluten-free" aria-label="Allergies">
-                </div>
-                
-                <div class="form-group">
-                    <label for="goals">Long-term Health Goals</label>
-                    <input type="text" id="goals" name="goals" placeholder="e.g., Lower cholesterol, Muscle gain" aria-label="Long-term Health Goals">
-                </div>
-                
-                <button type="submit" class="btn primary-btn">Save Profile & Continue</button>
-            </form>
-        </div>
+    <div class="app-shell">
 
-        <!-- View 2: Main Generation Dashboard -->
-        <div id="dashboard-view" class="view hidden">
-            <header>
-                <h1>Prescription Pantry</h1>
-                <p>Upload your ingredients. Let's make something healthy.</p>
-                <button id="edit-profile-btn" class="btn text-btn">Edit Profile</button>
-            </header>
-            
-            <form id="generate-form">
-                <div class="upload-area" id="upload-area">
-                    <input type="file" id="images" name="images" accept="image/*" multiple required aria-label="Upload Images of Ingredients">
-                    <div class="upload-prompt">
-                        <span class="icon">📸</span>
-                        <p>Drag & Drop or Click to Upload Ingredient Photos</p>
+        <!-- ========== VIEW 1: ONBOARDING ========== -->
+        <section id="onboarding-view" class="view active" aria-label="User Profile Setup">
+            <div class="card onboarding-card">
+                <div class="card-header">
+                    <div class="logo-mark">🍽️</div>
+                    <h1>Prescription Pantry</h1>
+                    <p class="subtitle">Tell us about yourself so we can tailor every recipe to your body.</p>
+                </div>
+
+                <form id="profile-form" class="onboarding-form">
+                    <!-- Step indicator -->
+                    <div class="step-indicator">
+                        <span class="step active" data-step="1">1</span>
+                        <span class="step-line"></span>
+                        <span class="step" data-step="2">2</span>
+                        <span class="step-line"></span>
+                        <span class="step" data-step="3">3</span>
                     </div>
-                </div>
-                <div id="file-list" class="file-list"></div>
-                
-                <div class="form-group">
-                    <label for="health_goal">Immediate Health Goal for this Meal</label>
-                    <select id="health_goal" name="health_goal" required aria-label="Immediate Health Goal">
-                        <option value="" disabled selected>Select a goal...</option>
-                        <option value="Anti-Inflammatory">Anti-Inflammatory</option>
-                        <option value="Heart Healthy">Heart Healthy</option>
-                        <option value="Diabetic-Friendly (Low GI)">Diabetic-Friendly (Low GI)</option>
-                        <option value="High Protein / Recovery">High Protein / Recovery</option>
-                        <option value="Gut Repair / Easy Digest">Gut Repair / Easy Digest</option>
-                        <option value="Energy Boost">Energy Boost</option>
-                    </select>
-                </div>
-                
-                <button type="submit" class="btn primary-btn w-full" id="generate-btn">Generate AI Recipes</button>
-            </form>
 
-            <div id="loading" class="hidden">
-                <div class="spinner"></div>
-                <p>Analyzing ingredients & synthesizing recipes...</p>
-            </div>
+                    <!-- Step 1: Basics -->
+                    <fieldset id="step-1" class="form-step active" aria-label="Basic Information">
+                        <legend class="step-title">The Basics</legend>
 
-            <div id="result-area" class="hidden">
-                <h2>Your Tailored Recipes</h2>
-                <div id="markdown-content" class="markdown-body"></div>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g., Rajesh" required aria-label="Your Name">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age_range">Age Range</label>
+                                <select id="age_range" name="age_range" required aria-label="Age Range">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="18-25">18–25</option>
+                                    <option value="26-35">26–35</option>
+                                    <option value="36-45">36–45</option>
+                                    <option value="46-55">46–55</option>
+                                    <option value="56-65">56–65</option>
+                                    <option value="65+">65+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="activity_level">Activity Level</label>
+                                <select id="activity_level" name="activity_level" required aria-label="Activity Level">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Sedentary">Sedentary (desk job)</option>
+                                    <option value="Lightly Active">Lightly Active</option>
+                                    <option value="Moderately Active">Moderately Active</option>
+                                    <option value="Very Active">Very Active</option>
+                                    <option value="Athlete">Athlete / Intense</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cooking_skill">Cooking Skill</label>
+                            <select id="cooking_skill" name="cooking_skill" required aria-label="Cooking Skill">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Beginner">Beginner — Keep it simple</option>
+                                <option value="Intermediate">Intermediate — I can follow recipes</option>
+                                <option value="Advanced">Advanced — I love a challenge</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn primary-btn next-step-btn" data-next="2">Continue →</button>
+                    </fieldset>
+
+                    <!-- Step 2: Diet & Allergies -->
+                    <fieldset id="step-2" class="form-step" aria-label="Diet and Allergies">
+                        <legend class="step-title">Diet & Allergies</legend>
+
+                        <div class="form-group">
+                            <label>Dietary Preference</label>
+                            <div class="chip-group" id="diet-chips" role="radiogroup" aria-label="Dietary Preference">
+                                <button type="button" class="chip" data-value="No Restriction">No Restriction</button>
+                                <button type="button" class="chip" data-value="Vegetarian">🥬 Vegetarian</button>
+                                <button type="button" class="chip" data-value="Vegan">🌱 Vegan</button>
+                                <button type="button" class="chip" data-value="Pescatarian">🐟 Pescatarian</button>
+                                <button type="button" class="chip" data-value="Keto">🥑 Keto</button>
+                                <button type="button" class="chip" data-value="Paleo">🥩 Paleo</button>
+                                <button type="button" class="chip" data-value="Mediterranean">🫒 Mediterranean</button>
+                                <button type="button" class="chip" data-value="Halal">Halal</button>
+                                <button type="button" class="chip" data-value="Kosher">Kosher</button>
+                            </div>
+                            <input type="hidden" id="diet" name="diet">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Allergies & Intolerances <span class="hint">(select all that apply)</span></label>
+                            <div class="chip-group multi" id="allergy-chips" role="group" aria-label="Allergies">
+                                <button type="button" class="chip" data-value="None">None</button>
+                                <button type="button" class="chip danger" data-value="Peanuts">🥜 Peanuts</button>
+                                <button type="button" class="chip danger" data-value="Tree Nuts">🌰 Tree Nuts</button>
+                                <button type="button" class="chip danger" data-value="Dairy">🥛 Dairy</button>
+                                <button type="button" class="chip danger" data-value="Eggs">🥚 Eggs</button>
+                                <button type="button" class="chip danger" data-value="Gluten">🌾 Gluten</button>
+                                <button type="button" class="chip danger" data-value="Soy">Soy</button>
+                                <button type="button" class="chip danger" data-value="Shellfish">🦐 Shellfish</button>
+                                <button type="button" class="chip danger" data-value="Fish">🐟 Fish</button>
+                            </div>
+                            <input type="hidden" id="allergies" name="allergies">
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn ghost-btn prev-step-btn" data-prev="1">← Back</button>
+                            <button type="button" class="btn primary-btn next-step-btn" data-next="3">Continue →</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- Step 3: Health Goals -->
+                    <fieldset id="step-3" class="form-step" aria-label="Health Goals">
+                        <legend class="step-title">Health Goals</legend>
+
+                        <div class="form-group">
+                            <label>Existing Health Conditions <span class="hint">(select all that apply)</span></label>
+                            <div class="chip-group multi" id="condition-chips" role="group" aria-label="Health Conditions">
+                                <button type="button" class="chip" data-value="None">None</button>
+                                <button type="button" class="chip" data-value="Diabetes Type 2">Diabetes (T2)</button>
+                                <button type="button" class="chip" data-value="Hypertension">Hypertension</button>
+                                <button type="button" class="chip" data-value="High Cholesterol">High Cholesterol</button>
+                                <button type="button" class="chip" data-value="PCOS">PCOS</button>
+                                <button type="button" class="chip" data-value="IBS / Gut Issues">IBS / Gut Issues</button>
+                                <button type="button" class="chip" data-value="Thyroid">Thyroid</button>
+                            </div>
+                            <input type="hidden" id="conditions" name="conditions">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goals">Primary Wellness Goal</label>
+                            <select id="goals" name="goals" required aria-label="Primary Wellness Goal">
+                                <option value="" disabled selected>Select your primary goal</option>
+                                <option value="General Wellness">🟢 General Wellness</option>
+                                <option value="Weight Loss">⚖️ Weight Loss</option>
+                                <option value="Muscle Gain">💪 Muscle Gain</option>
+                                <option value="Heart Health">❤️ Heart Health</option>
+                                <option value="Better Digestion">🫀 Better Digestion</option>
+                                <option value="Lower Blood Sugar">🩸 Lower Blood Sugar</option>
+                                <option value="Reduce Inflammation">🔥 Reduce Inflammation</option>
+                                <option value="More Energy">⚡ More Energy</option>
+                                <option value="Better Skin & Hair">✨ Better Skin & Hair</option>
+                            </select>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn ghost-btn prev-step-btn" data-prev="2">← Back</button>
+                            <button type="submit" class="btn primary-btn">Save & Start Cooking →</button>
+                        </div>
+                    </fieldset>
+                </form>
             </div>
-        </div>
+        </section>
+
+        <!-- ========== VIEW 2: DASHBOARD ========== -->
+        <section id="dashboard-view" class="view" aria-label="Recipe Generator Dashboard">
+            <nav class="top-bar">
+                <div class="top-bar-left">
+                    <span class="logo-small">🍽️</span>
+                    <span class="brand">Prescription Pantry</span>
+                </div>
+                <div class="top-bar-right">
+                    <span id="user-greeting" class="greeting"></span>
+                    <button id="edit-profile-btn" class="btn icon-btn" aria-label="Edit Profile" title="Edit Profile">⚙️</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-main">
+                <div class="hero-text">
+                    <h1>What's in your kitchen?</h1>
+                    <p>Upload photos of your ingredients. Our AI will craft 3 personalized recipes ranked by your health profile.</p>
+                </div>
+
+                <form id="generate-form" class="generate-form">
+                    <div class="upload-zone" id="upload-area" role="button" tabindex="0" aria-label="Upload ingredient images">
+                        <input type="file" id="images" name="images" accept="image/*" multiple required aria-label="Upload Images">
+                        <div class="upload-inner">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Drop ingredient photos here or <span class="link">browse files</span></p>
+                            <p class="upload-hint">Supports multiple images · JPG, PNG, WEBP</p>
+                        </div>
+                    </div>
+
+                    <div id="file-preview" class="file-preview"></div>
+
+                    <div class="form-group">
+                        <label for="health_goal">What's the goal for this meal?</label>
+                        <select id="health_goal" name="health_goal" required aria-label="Meal Health Goal">
+                            <option value="" disabled selected>Choose a focus...</option>
+                            <option value="Anti-Inflammatory">🔥 Anti-Inflammatory</option>
+                            <option value="Heart Healthy">❤️ Heart Healthy</option>
+                            <option value="Diabetic-Friendly (Low GI)">🩸 Diabetic-Friendly (Low GI)</option>
+                            <option value="High Protein / Muscle Recovery">💪 High Protein / Recovery</option>
+                            <option value="Gut Repair / Easy Digest">🫀 Gut Repair / Easy Digest</option>
+                            <option value="Energy Boost">⚡ Energy Boost</option>
+                            <option value="Low Calorie / Weight Loss">⚖️ Low Calorie / Weight Loss</option>
+                            <option value="Immunity Boost">🛡️ Immunity Boost</option>
+                            <option value="Balanced / General Wellness">🟢 Balanced / General Wellness</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn w-full" id="generate-btn">
+                        <span class="btn-text">Generate AI Recipes</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loading" class="loading-state hidden" aria-live="polite">
+                    <div class="pulse-ring"></div>
+                    <p class="loading-text">Analyzing your ingredients & crafting recipes...</p>
+                    <p class="loading-sub">This may take 10–20 seconds</p>
+                </div>
+
+                <!-- Results -->
+                <div id="result-area" class="result-area hidden">
+                    <div class="result-header">
+                        <h2>Your Personalized Recipes</h2>
+                        <p class="result-sub">Ranked by alignment to your health profile</p>
+                    </div>
+                    <div id="markdown-content" class="markdown-body"></div>
+                </div>
+            </main>
+
+            <footer class="app-footer">
+                <p>Powered by Google Gemini AI · Built for Health & Wellness</p>
+            </footer>
+        </section>
     </div>
-    
+
     <script src="app.js"></script>
 </body>
 </html>
